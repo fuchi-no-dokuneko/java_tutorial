@@ -1,0 +1,12 @@
+{
+  "name": "java-tutorial-cloudflare-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "verify": "node scripts/build-site.mjs --verify",
+    "local:8080": "node scripts/build-site.mjs && node scripts/serve-dist.mjs",
+    "serve": "npx wrangler pages dev dist"
+  }
+}

@@ -1,0 +1,5 @@
+build/
+cloudflare-pages/dist/
+lesson_6/target/
+*.class
+.DS_Store

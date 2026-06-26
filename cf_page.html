@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Tutorial Course File</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #52616b;
+      --line: #d8dee4;
+      --panel: #f7f9fb;
+      --accent: #0b6e69;
+      --accent-2: #8a4b12;
+      --code: #101820;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+    header {
+      padding: 40px 24px 28px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #eef7f5 0%, #ffffff 100%);
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+    header .inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 1.5rem;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0 0 12px;
+      max-width: 78ch;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .lesson {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--panel);
+    }
+    .lesson strong {
+      color: var(--accent);
+    }
+    .cmd {
+      display: block;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      color: #f6f8fa;
+      background: var(--code);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #eef2f5;
+    }
+    a {
+      color: var(--accent-2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>Java Tutorial Course File</h1>
+      <p class="lead">Six 120-minute lessons for experienced programmers learning Java through runnable demos, exercises, resettable answer files, and a first Spring Boot web app.</p>
+    </div>
+  </header>
+  <main>
+    <h2>How To Use The Course</h2>
+    <p>Run demos first, inspect the source, then work through each lesson's `workbook.md`. Exercise files compile before completion so learners can focus on one function at a time.</p>
+    <code class="cmd">scripts/compile.sh all
+scripts/run.sh lesson_1 demo
+scripts/run.sh lesson_1 exercise</code>
+    <p>Use `scripts/apply_answers.sh lesson_1` to fill answers, `scripts/run.sh lesson_1 verify` to check edge cases, and `scripts/reset_exercises.sh lesson_1` to restore stubs. Edit `tutorial.conf` when Java or build paths differ on another machine.</p>
+    <p>Use `docs/edge_case_catalog.md` as a cross-lesson checklist. The catalog names the boundary cases learners should understand before considering a lesson complete.</p>
+
+    <h2>Lesson Map</h2>
+    <div class="grid">
+      <section class="lesson">
+        <h3><strong>Lesson 1</strong>: Advanced OOP</h3>
+        <p>Records, sealed interfaces, generics, interfaces, composition, pricing exercises, validation boundaries, grouping, sorting, and polymorphic payment behavior.</p>
+      </section>
+      <section class="lesson">
+        <h3><strong>Lesson 2</strong>: Decorators</h3>
+        <p>Custom decorators, Java I/O decorators, functional wrappers, wrapper ordering, audit side effects, blocklists, truncation, counting, and composition.</p>
+      </section>
+      <section class="lesson">
+        <h3><strong>Lesson 3</strong>: Multi-threading</h3>
+        <p>Fixed pools, virtual threads, `CompletableFuture`, atomics, futures, deterministic aggregation, top-N ranking, and ordered parallel results.</p>
+      </section>
+      <section class="lesson">
+        <h3><strong>Lesson 4</strong>: Toy Edge Library</h3>
+        <p>A small image preprocessing library using grayscale conversion, pixel math, convolution kernels, Sobel edge detection, boundary sampling, and PNG output.</p>
+      </section>
+      <section class="lesson">
+        <h3><strong>Lesson 5</strong>: Java @ Annotations</h3>
+        <p>Built-in annotations, custom annotation declarations, meta-annotations, repeatable annotations, type-use annotations, package and record targets, decorator-style metadata, getter/setter metadata, and reflection.</p>
+      </section>
+      <section class="lesson">
+        <h3><strong>Lesson 6</strong>: Spring Boot Hello World</h3>
+        <p>Maven, `@SpringBootApplication`, `@RestController`, query parameters, JSON POST requests, configuration properties, service validation, HTTP 400 error handling, tests, and local port 8080 serving.</p>
+      </section>
+    </div>
+
+    <h2>120-Minute Session Template</h2>
+    <table>
+      <thead>
+        <tr><th>Minutes</th><th>Activity</th><th>Instructor Prompt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0-15</td><td>Problem framing</td><td>Map the Java concept to similar ideas in languages the learners already know.</td></tr>
+        <tr><td>15-35</td><td>Guided demo</td><td>Run the lesson demo and trace the call flow from `main` outward.</td></tr>
+        <tr><td>35-55</td><td>Code reading</td><td>Ask learners to identify Java-specific syntax, type rules, and library choices.</td></tr>
+        <tr><td>55-95</td><td>Implementation rounds</td><td>Implement TODO functions in stages while preserving public method signatures.</td></tr>
+        <tr><td>95-110</td><td>Answer verification</td><td>Apply answers and run the lesson verifier to check edge cases.</td></tr>
+        <tr><td>110-120</td><td>Edge-case drill</td><td>Add one variation in `playground` or the runner, then reset the lesson.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Compile And Deployment Notes</h2>
+    <p>Lessons 1 through 5 depend only on the JDK. Lesson 6 uses Maven for Spring Boot dependencies. Copy `java_tutorial` to another computer, adjust `tutorial.conf` when needed, then run `scripts/test.sh` for stub behavior and `scripts/verify_answers.sh` for completed-answer behavior.</p>
+    <code class="cmd">JAVA_BIN=/opt/jdk-21/bin/java JAVAC_BIN=/opt/jdk-21/bin/javac scripts/test.sh</code>
+    <p>Start the Spring Boot hello app locally on `0.0.0.0:8080` with:</p>
+    <code class="cmd">scripts/serve_spring_hello_8080.sh</code>
+  </main>
+</body>
+</html>
