@@ -1,5 +1,6 @@
 build/
 cloudflare-pages/dist/
 lesson_6/target/
+.wrangler/
 *.class
 .DS_Store

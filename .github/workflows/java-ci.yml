@@ -1,0 +1,29 @@
+name: Java Tutorial CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile lessons
+        run: scripts/compile.sh all
+      - name: Verify exercises
+        run: scripts/verify_answers.sh
+      - name: Build Cloudflare Pages site
+        working-directory: cloudflare-pages
+        run: npm run verify
