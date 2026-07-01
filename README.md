@@ -115,3 +115,7 @@ Each lesson uses the same exercise structure:
 - `playground`: scratch area for extra experiments
 
 Lesson 6 is Maven-backed, so it also includes `pom.xml`, `src/exercise/resources`, and `src/test/java`.
+
+## Credits
+
+See [CREDITS.md](CREDITS.md) for Java, Spring Boot, Maven, and algorithm references.
