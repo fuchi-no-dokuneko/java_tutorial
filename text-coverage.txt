@@ -1,0 +1,3 @@
+site-generator: Real temporary course trees and generated HTML; no filesystem mocks.
+reference-java: Real javac, Maven, and Java subprocesses; no process mocks.
+browser-navigation: Real Chromium and localhost HTTP server; no DOM or network mocks.

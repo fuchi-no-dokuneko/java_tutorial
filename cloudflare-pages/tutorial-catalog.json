@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "lessons": [
+    {
+      "order": 1,
+      "id": "lesson_1",
+      "title": "Lesson 1: Advanced OOP",
+      "summary": "Records, classes, enums, sealed interfaces, generics, pricing rules, validation, sorting, grouping, and domain invariants.",
+      "command": "scripts/run.sh lesson_1 demo",
+      "exerciseCommand": "scripts/run.sh lesson_1 exercise",
+      "verifyCommand": "scripts/run.sh lesson_1 verify"
+    },
+    {
+      "order": 2,
+      "id": "lesson_2",
+      "title": "Lesson 2: Decorator Usage",
+      "summary": "Object decorators, Java I/O decorators, functional wrappers, wrapper order, side effects, blocklists, truncation, counting, and composition.",
+      "command": "scripts/run.sh lesson_2 demo",
+      "exerciseCommand": "scripts/run.sh lesson_2 exercise",
+      "verifyCommand": "scripts/run.sh lesson_2 verify"
+    },
+    {
+      "order": 3,
+      "id": "lesson_3",
+      "title": "Lesson 3: Multi-Threading",
+      "summary": "Executors, futures, CompletableFuture, virtual threads, atomic counters, deterministic aggregation, top-N ranking, and ordered parallel results.",
+      "command": "scripts/run.sh lesson_3 demo",
+      "exerciseCommand": "scripts/run.sh lesson_3 exercise",
+      "verifyCommand": "scripts/run.sh lesson_3 verify"
+    },
+    {
+      "order": 4,
+      "id": "lesson_4",
+      "title": "Lesson 4: Toy Edge Detect Library",
+      "summary": "Image matrices, grayscale conversion, convolution, Sobel edge detection, pixel math, normalization, clamped sampling, and PNG output.",
+      "command": "scripts/run.sh lesson_4 demo",
+      "exerciseCommand": "scripts/run.sh lesson_4 exercise",
+      "verifyCommand": "scripts/run.sh lesson_4 verify"
+    },
+    {
+      "order": 5,
+      "id": "lesson_5",
+      "title": "Lesson 5: Java @ Annotations",
+      "summary": "All major Java @ use cases: built-ins, custom annotations, meta-annotations, repeatable annotations, type-use annotations, package and record targets, decorator-style metadata, getter/setter metadata, and reflection.",
+      "command": "scripts/run.sh lesson_5 demo",
+      "exerciseCommand": "scripts/run.sh lesson_5 exercise",
+      "verifyCommand": "scripts/run.sh lesson_5 verify"
+    },
+    {
+      "order": 6,
+      "id": "lesson_6",
+      "title": "Lesson 6: Spring Boot Hello World",
+      "summary": "A first Spring Boot web app with Maven, @SpringBootApplication, @RestController, query parameters, JSON POST requests, configuration properties, service validation, error handling, and tests.",
+      "command": "scripts/run.sh lesson_6 demo",
+      "exerciseCommand": "scripts/run.sh lesson_6 exercise",
+      "verifyCommand": "scripts/run.sh lesson_6 verify"
+    }
+  ],
+  "docs": [
+    {"order": 1, "title": "Learner Setup", "path": "docs/learner_setup.md"},
+    {"order": 2, "title": "Edge Case Catalog", "path": "docs/edge_case_catalog.md"},
+    {"order": 3, "title": "Assessment Rubric", "path": "docs/assessment_rubric.md"},
+    {"order": 4, "title": "Delivery Checklist", "path": "docs/delivery_checklist.md"},
+    {"order": 5, "title": "Facilitator Guide", "path": "docs/facilitator_guide.md"}
+  ]
+}

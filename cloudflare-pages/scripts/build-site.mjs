@@ -3,69 +3,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
-const SITE_ROOT = path.resolve(path.dirname(__filename), "..");
-const COURSE_ROOT = path.resolve(SITE_ROOT, "..");
-const OUT = path.join(SITE_ROOT, "dist");
-const VERIFY_ONLY = process.argv.includes("--verify");
-
-const LESSONS = [
-  {
-    id: "lesson_1",
-    title: "Lesson 1: Advanced OOP",
-    summary: "Records, classes, enums, sealed interfaces, generics, pricing rules, validation, sorting, grouping, and domain invariants.",
-    command: "scripts/run.sh lesson_1 demo",
-    exerciseCommand: "scripts/run.sh lesson_1 exercise",
-    verifyCommand: "scripts/run.sh lesson_1 verify"
-  },
-  {
-    id: "lesson_2",
-    title: "Lesson 2: Decorator Usage",
-    summary: "Object decorators, Java I/O decorators, functional wrappers, wrapper order, side effects, blocklists, truncation, counting, and composition.",
-    command: "scripts/run.sh lesson_2 demo",
-    exerciseCommand: "scripts/run.sh lesson_2 exercise",
-    verifyCommand: "scripts/run.sh lesson_2 verify"
-  },
-  {
-    id: "lesson_3",
-    title: "Lesson 3: Multi-Threading",
-    summary: "Executors, futures, CompletableFuture, virtual threads, atomic counters, deterministic aggregation, top-N ranking, and ordered parallel results.",
-    command: "scripts/run.sh lesson_3 demo",
-    exerciseCommand: "scripts/run.sh lesson_3 exercise",
-    verifyCommand: "scripts/run.sh lesson_3 verify"
-  },
-  {
-    id: "lesson_4",
-    title: "Lesson 4: Toy Edge Detect Library",
-    summary: "Image matrices, grayscale conversion, convolution, Sobel edge detection, pixel math, normalization, clamped sampling, and PNG output.",
-    command: "scripts/run.sh lesson_4 demo",
-    exerciseCommand: "scripts/run.sh lesson_4 exercise",
-    verifyCommand: "scripts/run.sh lesson_4 verify"
-  },
-  {
-    id: "lesson_5",
-    title: "Lesson 5: Java @ Annotations",
-    summary: "All major Java @ use cases: built-ins, custom annotations, meta-annotations, repeatable annotations, type-use annotations, package and record targets, decorator-style metadata, getter/setter metadata, and reflection.",
-    command: "scripts/run.sh lesson_5 demo",
-    exerciseCommand: "scripts/run.sh lesson_5 exercise",
-    verifyCommand: "scripts/run.sh lesson_5 verify"
-  },
-  {
-    id: "lesson_6",
-    title: "Lesson 6: Spring Boot Hello World",
-    summary: "A first Spring Boot web app with Maven, @SpringBootApplication, @RestController, query parameters, JSON POST requests, configuration properties, service validation, error handling, and tests.",
-    command: "scripts/run.sh lesson_6 demo",
-    exerciseCommand: "scripts/run.sh lesson_6 exercise",
-    verifyCommand: "scripts/run.sh lesson_6 verify"
-  }
-];
-
-const DOCS = [
-  ["Learner Setup", "docs/learner_setup.md"],
-  ["Edge Case Catalog", "docs/edge_case_catalog.md"],
-  ["Assessment Rubric", "docs/assessment_rubric.md"],
-  ["Delivery Checklist", "docs/delivery_checklist.md"],
-  ["Facilitator Guide", "docs/facilitator_guide.md"]
-];
+const DEFAULT_SITE_ROOT = path.resolve(path.dirname(__filename), "..");
+let SITE_ROOT = DEFAULT_SITE_ROOT;
+let COURSE_ROOT = path.resolve(SITE_ROOT, "..");
+let OUT = path.join(SITE_ROOT, "dist");
+let LESSONS = [];
+let DOCS = [];
 
 const CONTROL_WORDS = new Set([
   "if",
@@ -83,14 +26,37 @@ const CONTROL_WORDS = new Set([
 ]);
 
 function main() {
+  const options = {
+    siteRoot: path.resolve(process.env.TUTORIAL_SITE_ROOT ?? DEFAULT_SITE_ROOT),
+    courseRoot: process.env.TUTORIAL_COURSE_ROOT
+      ? path.resolve(process.env.TUTORIAL_COURSE_ROOT)
+      : undefined,
+    catalogPath: process.env.TUTORIAL_CATALOG
+      ? path.resolve(process.env.TUTORIAL_CATALOG)
+      : undefined,
+    verifyOnly: process.argv.includes("--verify")
+  };
+  if (process.argv.includes("--check")) {
+    checkSite(options);
+    console.log("Generated site is byte-identical to the checked-in output.");
+    return;
+  }
+  buildSite(options);
+}
+
+function buildSite(options = {}) {
+  SITE_ROOT = path.resolve(options.siteRoot ?? DEFAULT_SITE_ROOT);
+  COURSE_ROOT = path.resolve(options.courseRoot ?? path.resolve(SITE_ROOT, ".."));
+  OUT = path.resolve(options.out ?? path.join(SITE_ROOT, "dist"));
+  const catalogPath = path.resolve(
+    options.catalogPath ?? path.join(SITE_ROOT, "tutorial-catalog.json")
+  );
+  ({ lessons: LESSONS, docs: DOCS } = readCatalog(catalogPath));
   cleanOutput();
   writeStaticAssets();
 
   const javaFiles = listJavaFiles(COURSE_ROOT);
-  const functions = javaFiles.flatMap(extractFunctions).sort((a, b) => {
-    const fileCompare = a.relativePath.localeCompare(b.relativePath);
-    return fileCompare === 0 ? a.line - b.line : fileCompare;
-  });
+  const functions = javaFiles.flatMap(extractFunctions).sort(compareFunctions);
 
   writePage("index.html", "Java Tutorial Course", renderHome(functions), "home");
   writePage("lessons/index.html", "Lessons", renderLessonsIndex(functions), "lessons");
@@ -123,9 +89,110 @@ function main() {
   verifyFunctionPages(functions);
   console.log(`Built ${functions.length} function pages into ${path.relative(COURSE_ROOT, OUT)}`);
 
-  if (VERIFY_ONLY) {
+  if (options.verifyOnly) {
     console.log("Verified every detected Java function has a generated page with required tutorial sections.");
   }
+  return { functions, out: OUT };
+}
+
+function checkSite(options = {}) {
+  const expected = path.resolve(
+    options.out ?? path.join(options.siteRoot ?? DEFAULT_SITE_ROOT, "dist")
+  );
+  if (!fs.existsSync(expected)) {
+    throw new Error(`Generated site drift: missing ${expected}`);
+  }
+  const temporary = fs.mkdtempSync(path.join(path.dirname(expected), ".dist-check-"));
+  try {
+    buildSite({ ...options, out: temporary, verifyOnly: true });
+    const expectedFiles = directorySnapshot(expected);
+    const actualFiles = directorySnapshot(temporary);
+    if (expectedFiles.size !== actualFiles.size) {
+      throw new Error("Generated site drift: file count changed");
+    }
+    for (const [relativePath, content] of expectedFiles) {
+      const actual = actualFiles.get(relativePath);
+      if (!actual || !content.equals(actual)) {
+        throw new Error(`Generated site drift: ${relativePath}`);
+      }
+    }
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+}
+
+function readCatalog(catalogPath) {
+  let value;
+  try {
+    value = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  } catch (error) {
+    throw new Error(`Malformed tutorial catalog: ${error.message}`);
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)
+      || value.schemaVersion !== "1.0.0"
+      || !Array.isArray(value.lessons) || !Array.isArray(value.docs)) {
+    throw new Error("Malformed tutorial catalog: expected schemaVersion, lessons, and docs");
+  }
+  const lessons = value.lessons.map((lesson, index) => validateLesson(lesson, index));
+  const docs = value.docs.map((doc, index) => validateDoc(doc, index));
+  requireUnique(lessons.map(lesson => lesson.id), "lesson id");
+  requireUnique(docs.map(doc => doc.path), "doc path");
+  lessons.sort((a, b) => a.order - b.order || compareText(a.id, b.id));
+  docs.sort((a, b) => a.order - b.order || compareText(a.title, b.title));
+  return {
+    lessons,
+    docs: docs.map(doc => [doc.title, doc.path])
+  };
+}
+
+function validateLesson(value, index) {
+  const fields = ["id", "title", "summary", "command", "exerciseCommand", "verifyCommand"];
+  if (!value || typeof value !== "object" || Array.isArray(value)
+      || !Number.isSafeInteger(value.order) || value.order < 0
+      || !/^lesson_\d+$/.test(value.id ?? "")
+      || fields.some(field => typeof value[field] !== "string" || !value[field].trim())) {
+    throw new Error(`Malformed tutorial catalog: lesson ${index}`);
+  }
+  return { ...value };
+}
+
+function validateDoc(value, index) {
+  if (!value || typeof value !== "object" || Array.isArray(value)
+      || !Number.isSafeInteger(value.order) || value.order < 0
+      || typeof value.title !== "string" || !value.title.trim()
+      || typeof value.path !== "string" || !/^docs\/[A-Za-z0-9._/-]+\.md$/.test(value.path)) {
+    throw new Error(`Malformed tutorial catalog: doc ${index}`);
+  }
+  return { ...value };
+}
+
+function requireUnique(values, field) {
+  if (new Set(values).size !== values.length) {
+    throw new Error(`Malformed tutorial catalog: duplicate ${field}`);
+  }
+}
+
+function compareFunctions(first, second) {
+  return compareText(first.relativePath, second.relativePath)
+    || first.line - second.line
+    || compareText(first.className, second.className)
+    || compareText(first.name, second.name)
+    || compareText(first.kind, second.kind);
+}
+
+function compareText(first, second) {
+  return Buffer.compare(
+    Buffer.from(first.normalize("NFC"), "utf8"),
+    Buffer.from(second.normalize("NFC"), "utf8")
+  );
+}
+
+function directorySnapshot(root) {
+  const result = new Map();
+  walk(root, file => {
+    result.set(path.relative(root, file).replaceAll(path.sep, "/"), fs.readFileSync(file));
+  });
+  return result;
 }
 
 function cleanOutput() {
@@ -920,7 +987,8 @@ function commandsForFunction(fn) {
 function listJavaFiles(root) {
   const lessons = fs.readdirSync(root, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && /^lesson_\d+$/.test(entry.name))
-    .map(entry => path.join(root, entry.name));
+    .map(entry => path.join(root, entry.name))
+    .sort(compareText);
 
   const files = [];
   for (const lessonDir of lessons) {
@@ -930,11 +998,13 @@ function listJavaFiles(root) {
       }
     });
   }
-  return files.sort();
+  return files.sort(compareText);
 }
 
 function walk(dir, visitor) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => compareText(a.name, b.name));
+  for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walk(fullPath, visitor);
@@ -1360,4 +1430,14 @@ function countChar(value, char) {
   return [...value].filter(item => item === char).length;
 }
 
-main();
+export {
+  buildSite,
+  checkSite,
+  compareFunctions,
+  compareText,
+  readCatalog
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main();
+}
