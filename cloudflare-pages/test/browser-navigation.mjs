@@ -27,6 +27,8 @@ try {
     "--no-sandbox",
     "--disable-gpu",
     "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
     "--no-proxy-server",
     "--remote-debugging-address=127.0.0.1",
     `--remote-debugging-port=${debugPort}`,
@@ -171,11 +173,11 @@ async function waitForHttp(url) {
 }
 
 async function waitForDevTools(port) {
-  for (let attempt = 0; attempt < 200; attempt++) {
+  for (let attempt = 0; attempt < 600; attempt++) {
     try {
       if ((await fetch(`http://127.0.0.1:${port}/json/version`)).status === 200) return;
     } catch {}
-    await delay(25);
+    await delay(50);
   }
   throw new Error("Chromium DevTools endpoint did not start");
 }
