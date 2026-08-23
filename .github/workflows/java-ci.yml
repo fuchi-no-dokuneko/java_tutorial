@@ -20,10 +20,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Compile lessons
-        run: scripts/compile.sh all
-      - name: Verify exercises
-        run: scripts/verify_answers.sh
-      - name: Build Cloudflare Pages site
+          cache: npm
+          cache-dependency-path: cloudflare-pages/package-lock.json
+      - name: Install site tooling
         working-directory: cloudflare-pages
-        run: npm run verify
+        run: npm ci
+      - name: Verify lessons, generator, and browser workflows
+        working-directory: cloudflare-pages
+        env:
+          CHROMIUM_BIN: /usr/bin/google-chrome
+        run: npm test
+      - name: Upload verification coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-tutorial-verification
+          path: cloudflare-pages/coverage/
+          if-no-files-found: error

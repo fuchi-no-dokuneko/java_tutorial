@@ -1,3 +1,3 @@
-繁中：MVP 已完成；瀏覽器、覆蓋率及真實 Java 行程測試待驗證。
+繁中：無；生成器、Java 行程及瀏覽器驗證均完成。
 
-English: MVP complete; browser, coverage, and real Java process verification remain.
+English: None; generator, Java process, and browser verification are complete.
