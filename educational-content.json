@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "supportedJdk": 21,
+  "maintainedSourceRoots": [
+    "lesson_*/src/demo/java",
+    "lesson_*/answers/java",
+    "lesson_6/src/test/java"
+  ],
+  "intentionalLearnerTodoRoots": [
+    "lesson_*/src/exercise/java",
+    "lesson_*/stubs/java"
+  ],
+  "policy": "Exercise TODOs and reset stubs are executable educational content. They are tested through answer application and reset, not treated as silently excluded maintained implementations."
+}

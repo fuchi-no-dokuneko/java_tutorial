@@ -1,5 +1,6 @@
 build/
 cloudflare-pages/dist/
+cloudflare-pages/coverage/
 lesson_6/target/
 .wrangler/
 *.class

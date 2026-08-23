@@ -3,9 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build-site.mjs",
+    "check": "node scripts/build-site.mjs --check",
     "verify": "node scripts/build-site.mjs --verify",
+    "test:generator": "node scripts/run-generator-coverage.mjs",
+    "test:java": "node --test test/java-processes.test.mjs",
+    "test:browser": "node test/browser-navigation.mjs",
+    "test": "npm run build && npm run check && npm run test:generator && npm run test:java && npm run test:browser && node scripts/merge-coverage.mjs",
     "local:8080": "node scripts/build-site.mjs && node scripts/serve-dist.mjs",
     "serve": "npx wrangler pages dev dist"
   }

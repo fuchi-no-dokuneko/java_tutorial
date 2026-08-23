@@ -12,7 +12,7 @@ for (let index = 2; index < process.argv.length; index += 2) {
   args.set(process.argv[index], process.argv[index + 1]);
 }
 
-const host = args.get("--host") ?? process.env.HOST ?? "0.0.0.0";
+const host = args.get("--host") ?? process.env.HOST ?? "127.0.0.1";
 const port = Number(args.get("--port") ?? process.env.PORT ?? "8080");
 
 if (!fs.existsSync(path.join(DIST_ROOT, "index.html"))) {
@@ -56,9 +56,6 @@ const server = http.createServer((request, response) => {
 server.listen(port, host, () => {
   console.log(`Serving Cloudflare Pages build from ${DIST_ROOT}`);
   console.log(`Local URL: http://${host}:${port}/`);
-  if (host === "0.0.0.0") {
-    console.log(`Loopback URL: http://127.0.0.1:${port}/`);
-  }
   console.log("Press Ctrl+C to stop.");
 });
 
