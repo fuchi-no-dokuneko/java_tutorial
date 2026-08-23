@@ -2,7 +2,7 @@ name: Cloudflare Pages
 
 on:
   push:
-    branches: [master]
+    branches: [master, "tickets/**"]
     paths:
       - "cloudflare-pages/**"
       - "README.md"
@@ -26,6 +26,8 @@ jobs:
       - name: Build site
         working-directory: cloudflare-pages
         run: npm run build
+      - name: Record deployment revision
+        run: printf '{"commit":"%s","branch":"%s"}\n' "$GITHUB_SHA" "$GITHUB_REF_NAME" > cloudflare-pages/dist/deployment.json
       - name: Check Cloudflare deployment config
         id: config
         env:
@@ -47,4 +49,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy cloudflare-pages/dist --project-name=${{ steps.config.outputs.project_name }}
+          command: pages deploy cloudflare-pages/dist --project-name=${{ steps.config.outputs.project_name }} --branch=master

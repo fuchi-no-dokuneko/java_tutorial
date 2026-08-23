@@ -2,7 +2,7 @@ name: Java Tutorial CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, "tickets/**"]
   pull_request:
 
 permissions:
