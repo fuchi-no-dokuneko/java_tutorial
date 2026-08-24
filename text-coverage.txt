@@ -1,3 +1,5 @@
 site-generator: Real temporary course trees and generated HTML; no filesystem mocks.
 reference-java: Real javac, Maven, and Java subprocesses; no process mocks.
 browser-navigation: Real Chromium and localhost HTTP server; no DOM or network mocks.
+acceptance-runner: Real Gherkin parsing, binding, reports, narration, and recording hooks; command wrappers are externally provided.
+acceptance-browser: Real Chromium CDP navigation and UI checks; no DOM or HTTP mocks.

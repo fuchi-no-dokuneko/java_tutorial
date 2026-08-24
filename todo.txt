@@ -1,3 +1,3 @@
-繁中：無；生成器、Java 行程及瀏覽器驗證均完成。
+繁中：Cloudflare 正式站 `/functions/` 目前回退首頁；本機生成網站與完整 UAT 已通過。
 
-English: None; generator, Java process, and browser verification are complete.
+English: Cloudflare production `/functions/` currently falls back to home; the generated local site and full UAT pass.
